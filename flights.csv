@@ -1,0 +1,5 @@
+flight_id,arrival,departure,preferred_gate,aircraft_type,passengers,assigned_gate
+f1,08:00,08:40,3,small,150,2
+f2,08:00,08:40,3,small,150,1
+f3,08:15,08:40,3,small,150,3
+f4,08:15,08:40,3,big,150,6

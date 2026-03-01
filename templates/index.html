@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Airport Gate Optimizer</title>
+
+  <!-- Bootstrap CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/static/style.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg bg-dark navbar-dark">
+    <div class="container-fluid">
+      <span class="navbar-brand fw-semibold">Airport Gate Optimizer</span>
+      <div class="d-flex gap-2">
+        <button class="btn btn-outline-light btn-sm" id="btnOptimize">Günü Optimize Et</button>
+        <button class="btn btn-outline-warning btn-sm" id="btnReset">Sıfırla</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container-fluid py-3">
+    <!-- Top form -->
+    <div class="card shadow-sm mb-3">
+      <div class="card-body">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+          <div>
+            <h5 class="mb-1">Uçuş Ekle</h5>
+            <div class="text-muted small">Uçuşu ekleyince sistem otomatik optimize eder ve atamaları günceller.</div>
+          </div>
+          <div class="badge text-bg-secondary" id="badgeObjective">Toplam maliyet: -</div>
+        </div>
+
+        <hr/>
+
+        <div class="row g-2">
+          <div class="col-md-2">
+            <label class="form-label">Flight ID</label>
+            <input class="form-control" id="flight_id" placeholder="F11">
+          </div>
+          <div class="col-md-2">
+            <label class="form-label">Arrival (HH:MM)</label>
+            <input class="form-control" id="arrival" placeholder="08:00">
+          </div>
+          <div class="col-md-2">
+            <label class="form-label">Departure (HH:MM)</label>
+            <input class="form-control" id="departure" placeholder="08:40">
+          </div>
+          <div class="col-md-2">
+            <label class="form-label">Preferred Gate</label>
+            <input class="form-control" id="preferred_gate" type="number" min="1" max="10" placeholder="4">
+          </div>
+          <div class="col-md-2">
+            <label class="form-label">Aircraft</label>
+            <select class="form-select" id="aircraft_type">
+              <option value="small">Small</option>
+              <option value="big">Big</option>
+            </select>
+          </div>
+          <div class="col-md-2">
+            <label class="form-label">Passengers</label>
+            <input class="form-control" id="passengers" type="number" min="1" placeholder="150">
+          </div>
+        </div>
+
+        <div class="d-flex gap-2 mt-3">
+          <button class="btn btn-primary" id="btnAdd">Uçuş Ekle + Optimize</button>
+          <div class="flex-grow-1"></div>
+          <div class="alert alert-danger py-2 px-3 mb-0 d-none" id="errorBox"></div>
+          <div class="alert alert-success py-2 px-3 mb-0 d-none" id="okBox"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main panels -->
+    <div class="row g-3">
+      <!-- Left: flights list -->
+      <div class="col-lg-5">
+        <div class="card shadow-sm h-100">
+          <div class="card-header bg-white d-flex align-items-center justify-content-between">
+            <div class="fw-semibold">Uçuş Listesi</div>
+            <div class="text-muted small" id="flightCount">0 uçuş</div>
+          </div>
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-hover table-sm align-middle mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>Flight</th>
+                    <th>Zaman</th>
+                    <th>Tip</th>
+                    <th>Pref</th>
+                    <th>Atanan</th>
+                    <th>m</th>
+                  </tr>
+                </thead>
+                <tbody id="flightsTbody">
+                  <tr><td colspan="6" class="text-muted p-3">Henüz uçuş yok.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card-footer bg-white text-muted small">
+            İpucu: Big uçaklar sadece büyük gate’lere atanabilir. Çakışma varsa aynı gate paylaşılmaz.
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: gate board -->
+      <div class="col-lg-7">
+        <div class="card shadow-sm h-100">
+          <div class="card-header bg-white d-flex align-items-center justify-content-between">
+            <div class="fw-semibold">Gate Board</div>
+            <div class="text-muted small">Sol: 1–5 • Sağ: 6–10</div>
+          </div>
+
+          <div class="card-body">
+            <div class="gate-board">
+              <div class="gate-col">
+                <div class="col-title">SOL TARAF</div>
+                <div id="leftGates" class="gate-stack"></div>
+              </div>
+
+              <div class="gate-middle">
+                <div class="terminal-core">
+                  <div class="terminal-title">Terminal</div>
+                  <div class="terminal-sub">Atamalar canlı güncellenir</div>
+                </div>
+              </div>
+
+              <div class="gate-col">
+                <div class="col-title">SAĞ TARAF</div>
+                <div id="rightGates" class="gate-stack"></div>
+              </div>
+            </div>
+
+            <hr class="my-3"/>
+
+            <div class="small text-muted">
+              Gate kartlarında o gate’e atanmış uçuşlar listelenir. Uçuş ekledikçe “Uçuş Ekle + Optimize” otomatik çalışır.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+body {
+  background: #f6f7fb;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont;
+}
+
+/* =========================
+   GATE BOARD
+========================= */
+.gate-board {
+  display: grid;
+  grid-template-columns: 1fr 220px 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+.gate-col .col-title {
+  font-weight: 700;
+  color: #334155;
+  margin-bottom: 8px;
+}
+
+.gate-stack {
+  display: grid;
+  gap: 10px;
+}
+
+/* =========================
+   GATE KARTI
+========================= */
+.gate-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  background: #ffffff;
+  padding: 10px 12px;
+}
+
+.gate-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.gate-id {
+  font-weight: 800;
+}
+
+.gate-badge {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: #3730a3;
+}
+
+.gate-badge.restrict {
+  background: #fff7ed;
+  color: #9a3412;
+}
+
+/* =========================
+   UÇUŞ PİLL
+========================= */
+.flight-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  background: #f1f5f9;
+  color: #0f172a;
+  margin: 4px 6px 0 0;
+}
+
+.flight-pill .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.flight-pill.big .dot {
+  background: #ef4444;
+}
+
+.flight-pill.small .dot {
+  background: #22c55e;
+}
+
+/* =========================
+   MESAFE SATIRI (YENİ)
+========================= */
+.gate-distance {
+  margin-top: 6px;
+  font-size: 11px;
+  color: #9ca3af;
+  font-style: italic;
+  line-height: 1.3;
+}
+
+/* =========================
+   TERMİNAL ORTA
+========================= */
+.terminal-core {
+  height: 100%;
+  border-radius: 18px;
+  background: linear-gradient(180deg,#0f172a,#111827);
+  color: #e5e7eb;
+  padding: 18px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+.terminal-title {
+  font-weight: 800;
+  font-size: 18px;
+}
+
+.terminal-sub {
+  opacity: .8;
+  font-size: 12px;
+}
